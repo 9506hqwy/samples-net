@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Install dependencies
 sudo apt-get update -y
-sudo apt-get install -y shellcheck
+sudo apt-get install -y libxml2-utils shellcheck
 
 # Configuration PATH
 mkdir -p ~/.local/bin
@@ -51,6 +51,9 @@ curl -fsSL -o - "https://github.com/evilmartians/lefthook/releases/download/${LE
     gzip -c -d > ~/.local/bin/lefthook
 chmod +x ~/.local/bin/lefthook
 
+# Install task
+sh -c "$(curl -fsSL https://taskfile.dev/install.sh)" -- -d -b ~/.local/bin
+
 # Install yq
 YQ_URL="https://api.github.com/repos/mikefarah/yq/releases?per_page=1"
 YQ_VERSION=$(curl -fsSL -H "${GITHUB_HEADER_ACCEPT}" -H "${GITHUB_HEADER_VERSION}" "${YQ_URL}" | jq -r '.[0].tag_name')
@@ -67,3 +70,6 @@ dotnet tool install -g dotnet-dump
 dotnet tool install -g dotnet-monitor
 dotnet tool install -g dotnet-stack
 dotnet tool install -g dotnet-trace
+
+# Install CycloneDX
+dotnet tool install -g CycloneDX

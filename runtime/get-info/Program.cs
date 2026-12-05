@@ -41,7 +41,7 @@ static IEnumerable<string> EnumerateDotNetFramework()
     {
         // https://learn.microsoft.com/ja-jp/dotnet/framework/install/how-to-determine-which-versions-are-installed
         using var bKey = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\NET Framework Setup\NDP\")!;
-        foreach (var nKey in bKey.GetSubKeyNames().Where(n => n.StartsWith('v')))
+        foreach (var nKey in bKey.GetSubKeyNames().Where(n => n.StartsWith('v', StringComparison.Ordinal)))
         {
             using var vKey = bKey.OpenSubKey(nKey)!;
             var install = (int)vKey.GetValue("Install", -1);

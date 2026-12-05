@@ -1,4 +1,4 @@
-﻿internal class HttpClientDumpHandler : HttpClientHandler
+﻿internal sealed class HttpClientDumpHandler : HttpClientHandler
 {
     internal HttpClientDumpHandler()
         : base()
